@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Visualizador interativo de algoritmos de Pathfinding (A*, Dijkstra, BFS, DFS) e Ordenação (QuickSort, MergeSort, HeapSort, InsertionSort) em Canvas 2D.">
+  <meta name="theme-color" content="#0b1020">
+  <title>AlgoritmoViz — Visualizador Interativo de Algoritmos</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="2" y="14" width="5" height="11" rx="1.5" fill="currentColor" opacity="0.55"/>
+            <rect x="9" y="8" width="5" height="17" rx="1.5" fill="currentColor" opacity="0.8"/>
+            <rect x="16" y="4" width="5" height="21" rx="1.5" fill="currentColor"/>
+            <path d="M4 11L11.5 5.5L18.5 9L24 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            <circle cx="24" cy="3" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">AlgoritmoViz</h1>
+          <p class="brand-subtitle">Visualizador Interativo de Pathfinding &amp; Ordenação</p>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" role="tablist" aria-label="Modo de visualização">
+        <button
+          type="button"
+          id="tab-pathfinding"
+          class="mode-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-pathfinding"
+          data-mode="pathfinding">
+          <span class="tab-dot" aria-hidden="true"></span>
+          Pathfinding
+        </button>
+        <button
+          type="button"
+          id="tab-sorting"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-sorting"
+          data-mode="sorting">
+          <span class="tab-dot" aria-hidden="true"></span>
+          Ordenação
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Alternar entre tema escuro e claro"
+          title="Alternar tema (T)">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span id="theme-label" class="theme-label">Escuro</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel de controles contextual -->
+    <section class="controls-card" aria-label="Controles de simulação">
+      <div class="controls-row controls-primary">
+        <div class="control-group">
+          <label for="algorithm-select" class="control-label">Algoritmo</label>
+          <select id="algorithm-select" class="control-select" aria-label="Selecionar algoritmo"></select>
+        </div>
+
+        <div class="control-group slider-group">
+          <div class="slider-header">
+            <label for="speed-slider" class="control-label">Velocidade</label>
+            <span id="speed-value" class="control-badge">60%</span>
+          </div>
+          <input id="speed-slider" class="control-range" type="range" min="1" max="100" value="60">
+        </div>
+
+        <div class="control-group slider-group" id="array-size-group" hidden>
+          <div class="slider-header">
+            <label for="size-slider" class="control-label">Elementos</label>
+            <span id="size-value" class="control-badge">48</span>
+          </div>
+          <input id="size-slider" class="control-range" type="range" min="10" max="140" step="2" value="48">
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" id="btn-run" class="btn btn-primary" title="Executar ou Pausar (Espaço)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M7 4.5v15l12.5-7.5L7 4.5z"/>
+            </svg>
+            <span id="btn-run-label">Executar</span>
+          </button>
+          <button type="button" id="btn-step" class="btn btn-secondary" title="Avançar um passo (S)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/>
+              <line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+            <span>Passo</span>
+          </button>
+          <button type="button" id="btn-reset" class="btn btn-secondary" title="Reiniciar estado atual (R)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ferramentas específicas de Pathfinding -->
+      <div id="pathfinding-tools" class="controls-row controls-secondary">
+        <div class="tool-group" role="group" aria-label="Ferramenta de desenho no grid">
+          <span class="control-label">Pincel:</span>
+          <button type="button" class="tool-btn is-active" data-tool="wall" aria-pressed="true">Parede</button>
+          <button type="button" class="tool-btn" data-tool="weight" aria-pressed="false">Peso (5×)</button>
+          <button type="button" class="tool-btn" data-tool="erase" aria-pressed="false">Borracha</button>
+          <button type="button" class="tool-btn" data-tool="start" aria-pressed="false">Mover Início</button>
+          <button type="button" class="tool-btn" data-tool="end" aria-pressed="false">Mover Fim</button>
+        </div>
+
+        <div class="tool-group" role="group" aria-label="Geradores de mapa">
+          <button type="button" id="btn-maze" class="btn btn-ghost">Gerar Labirinto</button>
+          <button type="button" id="btn-obstacles" class="btn btn-ghost">Obstáculos</button>
+          <button type="button" id="btn-weights" class="btn btn-ghost">Terreno Pesado</button>
+          <button type="button" id="btn-clear-path" class="btn btn-ghost">Limpar Caminho</button>
+          <button type="button" id="btn-clear-all" class="btn btn-danger-ghost">Limpar Tudo</button>
+        </div>
+      </div>
+
+      <!-- Ferramentas específicas de Ordenação -->
+      <div id="sorting-tools" class="controls-row controls-secondary" hidden>
+        <div class="tool-group" role="group" aria-label="Distribuição inicial dos dados">
+          <span class="control-label">Distribuição:</span>
+          <button type="button" id="btn-shuffle" class="btn btn-ghost">Embaralhar</button>
+          <button type="button" id="btn-nearly-sorted" class="btn btn-ghost">Quase Ordenado</button>
+          <button type="button" id="btn-reversed" class="btn btn-ghost">Reverso</button>
+        </div>
+        <p class="controls-hint">
+          Dica: use <strong>Espaço</strong> para iniciar/pausar e <strong>S</strong> para avançar passo a passo observando o pseudocódigo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Métricas ao vivo -->
+    <section class="metrics-grid" aria-label="Métricas da execução ao vivo">
+      <article class="metric-card">
+        <span class="metric-label" id="metric-1-label">Nós Visitados</span>
+        <strong class="metric-value" id="metric-1-value">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label" id="metric-2-label">Tamanho do Caminho</span>
+        <strong class="metric-value" id="metric-2-value">—</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label" id="metric-3-label">Custo Total</span>
+        <strong class="metric-value" id="metric-3-value">—</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Tempo de Cálculo</span>
+        <strong class="metric-value" id="metric-time-value">0.00 ms</strong>
+      </article>
+      <article class="metric-card metric-card-status">
+        <span class="metric-label">Status</span>
+        <strong class="metric-status" id="metric-status" data-state="idle">Pronto</strong>
+      </article>
+    </section>
+
+    <!-- Área principal: Canvas + Painel lateral -->
+    <main class="workspace">
+      <div class="canvas-column">
+        <section id="panel-pathfinding" class="stage-card" role="tabpanel" aria-labelledby="tab-pathfinding">
+          <div class="stage-header">
+            <h2 class="stage-title">Grade de Busca (Pathfinding)</h2>
+            <p class="stage-hint">Clique e arraste para desenhar paredes/pesos ou mova os pontos de início e fim.</p>
+          </div>
+          <div class="canvas-wrapper pathfinding-wrapper" id="pathfinding-container">
+            <canvas id="pathfinding-canvas" aria-label="Grade interativa de algoritmos de pathfinding"></canvas>
+          </div>
+        </section>
+
+        <section id="panel-sorting" class="stage-card" role="tabpanel" aria-labelledby="tab-sorting" hidden>
+          <div class="stage-header">
+            <h2 class="stage-title">Barras de Ordenação</h2>
+            <p class="stage-hint">Acompanhe comparações, trocas, pivô e partições ordenadas em tempo real.</p>
+          </div>
+          <div class="canvas-wrapper sorting-wrapper" id="sorting-container">
+            <canvas id="sorting-canvas" aria-label="Visualização animada de algoritmos de ordenação"></canvas>
+          </div>
+        </section>
+
+        <!-- Legenda dinâmica -->
+        <section class="legend-card" aria-label="Legenda de cores">
+          <h3 class="side-heading">Legenda</h3>
+          <ul id="legend-list" class="legend-list"></ul>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <!-- Informações de complexidade -->
+        <section class="side-card" aria-label="Detalhes e complexidade do algoritmo">
+          <div class="side-card-head">
+            <h3 class="side-heading" id="algo-info-name">A* (A-Estrela)</h3>
+            <span class="algo-tag" id="algo-info-badge">Ótimo</span>
+          </div>
+          <p class="algo-description" id="algo-info-description"></p>
+          <dl class="complexity-grid">
+            <div class="complexity-item">
+              <dt>Tempo (Médio)</dt>
+              <dd id="algo-time-avg">O(E log V)</dd>
+            </div>
+            <div class="complexity-item">
+              <dt>Tempo (Pior)</dt>
+              <dd id="algo-time-worst">O(E log V)</dd>
+            </div>
+            <div class="complexity-item">
+              <dt>Espaço</dt>
+              <dd id="algo-space">O(V)</dd>
+            </div>
+            <div class="complexity-item">
+              <dt id="algo-extra-label">Suporta Pesos</dt>
+              <dd id="algo-extra-value">Sim</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Pseudocódigo sincronizado -->
+        <section class="side-card pseudocode-card" aria-label="Pseudocódigo sincronizado">
+          <div class="side-card-head">
+            <h3 class="side-heading">Pseudocódigo</h3>
+            <span class="step-counter" id="step-counter">Passo 0 / 0</span>
+          </div>
+          <ol id="pseudocode-list" class="pseudocode-list"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>AlgoritmoViz — HTML5, CSS3, Vanilla JS &amp; Canvas 2D · Zero dependências externas</p>
+      <p class="footer-shortcuts">Atalhos: <kbd>Espaço</kbd> Executar/Pausar · <kbd>S</kbd> Passo · <kbd>R</kbd> Reiniciar · <kbd>T</kbd> Tema</p>
+    </footer>
+  </div>
+
+  <script defer src="js/maze.js"></script>
+  <script defer src="js/pathfinding.js"></script>
+  <script defer src="js/sorting.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

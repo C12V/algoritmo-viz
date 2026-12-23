@@ -1,0 +1,42 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python (scripts de validação)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Build (caso ferramentas locais sejam usadas futuramente)
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Binários e bancos locais
+*.o
+*.so
+*.dylib
+*.exe
+*.db
+*.db-wal
+*.db-shm
+
+# Arquivos temporários e variáveis de ambiente
+.env
+.env.*
+*.tmp
+*.bak
