@@ -155,7 +155,7 @@
     function populateAlgorithmSelect() {
       const map = getActiveAlgorithmsMap();
       const selectedId = state.algorithmByMode[state.mode];
-      el.algorithmSelect.innerHTML = '';
+      el.algorithmSelect.replaceChildren();
 
       Object.values(map).forEach((algo) => {
         const opt = document.createElement('option');
@@ -179,7 +179,7 @@
       el.algoExtraLabel.textContent = meta.extraLabel;
       el.algoExtraValue.textContent = meta.extraValue;
 
-      el.pseudocodeList.innerHTML = '';
+      el.pseudocodeList.replaceChildren();
       state.codeLineElements = meta.pseudocode.map((lineText, idx) => {
         const li = document.createElement('li');
         li.className = 'code-line';
@@ -228,7 +228,7 @@
           ? Pathfinding.getLegend(state.theme)
           : Sorting.getLegend(state.theme);
 
-      el.legendList.innerHTML = '';
+      el.legendList.replaceChildren();
       items.forEach((item) => {
         const li = document.createElement('li');
         li.className = 'legend-item';
