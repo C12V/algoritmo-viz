@@ -7,12 +7,6 @@
 
   const namespace = (global.AlgoritmoViz = global.AlgoritmoViz || {});
 
-  /**
-   * Embaralha um array no local usando Fisher-Yates.
-   * @template T
-   * @param {T[]} array
-   * @returns {T[]}
-   */
   function shuffle(array) {
     for (let i = array.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -23,24 +17,14 @@
     return array;
   }
 
-  /**
-   * Verifica se uma célula coincide com o nó inicial ou final.
-   */
   function isEndpoint(row, col, start, end) {
     return (row === start.row && col === start.col) || (row === end.row && col === end.col);
   }
 
-  /**
-   * Verifica se a coordenada está dentro dos limites do grid.
-   */
   function inBounds(row, col, rows, cols) {
     return row >= 0 && row < rows && col >= 0 && col < cols;
   }
 
-  /**
-   * Conecta um ponto terminal (início ou fim) ao corredor aberto mais próximo,
-   * evitando que fique isolado caso esteja em uma coordenada par da grade.
-   */
   function ensureEndpointConnected(walls, point, rows, cols) {
     walls[point.row][point.col] = false;
 
@@ -75,16 +59,6 @@
     }
   }
 
-  /**
-   * Gera um labirinto perfeito utilizando Recursive Backtracking (DFS iterativo).
-   * Trabalha com saltos de 2 células para criar paredes finas e corredores contínuos.
-   *
-   * @param {number} rows Quantidade de linhas do grid.
-   * @param {number} cols Quantidade de colunas do grid.
-   * @param {{row: number, col: number}} start Coordenada inicial.
-   * @param {{row: number, col: number}} end Coordenada final.
-   * @returns {{walls: boolean[][], weights: number[][]}}
-   */
   function generateRecursiveBacktracking(rows, cols, start, end) {
     const walls = Array.from({ length: rows }, () => Array(cols).fill(true));
     const weights = Array.from({ length: rows }, () => Array(cols).fill(1));
