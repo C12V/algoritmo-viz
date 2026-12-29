@@ -536,30 +536,30 @@
   function getPalette(theme) {
     if (theme === 'light') {
       return {
-        bg: '#f8fafc',
-        gridLine: '#e2e8f0',
-        bar: '#3b82f6',
-        barDim: '#cbd5e1',
-        compare: '#f59e0b',
-        swap: '#ef4444',
-        pivot: '#8b5cf6',
-        sorted: '#10b981',
-        text: '#334155',
-        rangeBg: 'rgba(59, 130, 246, 0.08)'
+        bg: '#F4F3EE',
+        gridLine: '#DEDAD0',
+        bar: '#1D4ED8',
+        barDim: '#C8C3B6',
+        compare: '#B45309',
+        swap: '#C23B22',
+        pivot: '#161618',
+        sorted: '#1B5E3C',
+        text: '#161618',
+        rangeBg: 'rgba(29, 78, 216, 0.08)'
       };
     }
 
     return {
-      bg: '#090f1d',
-      gridLine: '#17223a',
-      bar: '#38bdf8',
-      barDim: '#243451',
-      compare: '#fbbf24',
-      swap: '#f43f5e',
-      pivot: '#a78bfa',
-      sorted: '#34d399',
-      text: '#cbd5e1',
-      rangeBg: 'rgba(56, 189, 248, 0.08)'
+      bg: '#141413',
+      gridLine: '#2A2A26',
+      bar: '#74A0F7',
+      barDim: '#3A3A34',
+      compare: '#E0A84B',
+      swap: '#E06249',
+      pivot: '#F2F0E8',
+      sorted: '#4FB07D',
+      text: '#F2F0E8',
+      rangeBg: 'rgba(116, 160, 247, 0.10)'
     };
   }
 
