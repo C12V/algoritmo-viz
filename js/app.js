@@ -119,17 +119,17 @@
       if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
         return 'light';
       }
-      return 'dark';
+      return 'light';
     }
 
     function applyTheme(theme) {
-      state.theme = theme === 'light' ? 'light' : 'dark';
+      state.theme = theme === 'dark' ? 'dark' : 'light';
       el.root.setAttribute('data-theme', state.theme);
       el.themeLabel.textContent = state.theme === 'dark' ? 'Escuro' : 'Claro';
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', state.theme === 'dark' ? '#090e1a' : '#f3f6fb');
+        metaTheme.setAttribute('content', state.theme === 'dark' ? '#141413' : '#F4F3EE');
       }
 
       try {
