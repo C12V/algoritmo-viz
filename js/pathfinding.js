@@ -488,40 +488,40 @@
   function getPalette(theme) {
     if (theme === 'light') {
       return {
-        bg: '#f1f5f9',
-        gridLine: '#dce5f0',
-        empty: '#ffffff',
-        wall: '#1e293b',
-        weight: '#fef3c7',
-        weightBorder: '#f59e0b',
-        weightText: '#92400e',
-        frontier: '#93c5fd',
-        visited: '#38bdf8',
-        visitedAlt: '#6366f1',
-        path: '#f59e0b',
-        pathGlow: 'rgba(245, 158, 11, 0.35)',
-        start: '#10b981',
-        end: '#ef4444',
-        icon: '#ffffff'
+        bg: '#F4F3EE',
+        gridLine: '#DEDAD0',
+        empty: '#FFFFFF',
+        wall: '#161618',
+        weight: '#F6E8D5',
+        weightBorder: '#B45309',
+        weightText: '#7C2D12',
+        frontier: '#93B4F5',
+        visited: '#3B6FD8',
+        visitedAlt: '#1D4ED8',
+        path: '#C23B22',
+        pathGlow: 'rgba(194, 59, 34, 0.25)',
+        start: '#1B5E3C',
+        end: '#C23B22',
+        icon: '#FFFFFF'
       };
     }
 
     return {
-      bg: '#090f1d',
-      gridLine: '#17223a',
-      empty: '#0e1628',
-      wall: '#334155',
-      weight: '#3b2f16',
-      weightBorder: '#d97706',
-      weightText: '#fbbf24',
-      frontier: '#1d4ed8',
-      visited: '#0891b2',
-      visitedAlt: '#4338ca',
-      path: '#fbbf24',
-      pathGlow: 'rgba(251, 191, 36, 0.42)',
-      start: '#10b981',
-      end: '#f43f5e',
-      icon: '#ffffff'
+      bg: '#141413',
+      gridLine: '#2A2A26',
+      empty: '#1C1C1A',
+      wall: '#D8D4C8',
+      weight: '#332718',
+      weightBorder: '#D4943A',
+      weightText: '#F0C982',
+      frontier: '#3B6FD8',
+      visited: '#2952A3',
+      visitedAlt: '#4A6FA5',
+      path: '#E06249',
+      pathGlow: 'rgba(224, 98, 73, 0.30)',
+      start: '#4FB07D',
+      end: '#E06249',
+      icon: '#141413'
     };
   }
 
